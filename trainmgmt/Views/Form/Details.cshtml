@@ -1,0 +1,53 @@
+﻿@model trainmgmt.Models.Form
+
+@{
+    ViewData["Title"] = "Passenger Details";
+}
+
+<h2>Passenger Details</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>PNR</th>
+        <td>@Model.Pnr</td>
+    </tr>
+    <tr>
+        <th>Full Name</th>
+        <td>@Model.Fullname</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+    <tr>
+        <th>Mobile</th>
+        <td>@Model.Mob</td>
+    </tr>
+    <tr>
+        <th>Date of Birth</th>
+        <td>@Model.Dob</td>
+    </tr>
+    <tr>
+        <th>Gender</th>
+        <td>@Model.Gender</td>
+    </tr>
+    <tr>
+        <th>Travel Class</th>
+        <td>@Model.Travelclass</td>
+    </tr>
+    <tr>
+        <th>Meal Required</th>
+        <td>@(Model.Meal ? "Yes" : "No")</td>
+    </tr>
+    <tr>
+        <th>Address</th>
+        <td>@Model.Address</td>
+    </tr>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.Pnr"
+   class="btn btn-warning">Edit</a>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to List
+</a>

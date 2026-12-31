@@ -1,0 +1,297 @@
+﻿@model trainmgmt.Models.Form
+
+@{
+    ViewData["Title"] = "Passenger Login";
+}
+
+<style>
+    .login-page {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 55px 20px;
+        background: linear-gradient(135deg, #edf3f8, #f8fafc);
+    }
+
+    .login-wrapper {
+        width: 100%;
+        max-width: 960px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #ffffff;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 18px 50px rgba(15, 45, 70, 0.13);
+    }
+
+    .login-intro {
+        background: linear-gradient(145deg, #102b43, #1d6085);
+        color: white;
+        padding: 55px 42px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .login-brand-icon {
+        width: 65px;
+        height: 65px;
+        background: #ffbd17;
+        border-radius: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin-bottom: 28px;
+    }
+
+    .login-intro h1 {
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 18px;
+    }
+
+    .login-intro p {
+        color: #dce9f2;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .login-benefit {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 13px;
+        color: #f1f6fa;
+        font-size: 14px;
+    }
+
+        .login-benefit span {
+            color: #ffbd17;
+            font-size: 19px;
+        }
+
+    .login-form-section {
+        padding: 48px 42px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+        .login-form-section h2 {
+            color: #142f48;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+    .login-subtitle {
+        color: #788797;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .login-form-section .form-label {
+        color: #243b50;
+        font-weight: 650;
+        font-size: 14px;
+        margin-bottom: 9px;
+    }
+
+    .login-form-section .form-control {
+        min-height: 52px;
+        border: 1px solid #dce4ec;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 15px;
+        background-color: #fbfcfe;
+        transition: all 0.2s ease;
+    }
+
+        .login-form-section .form-control:focus {
+            border-color: #1d6085;
+            box-shadow: 0 0 0 4px rgba(29, 96, 133, 0.12);
+            background: #ffffff;
+        }
+
+    .login-btn {
+        width: 100%;
+        min-height: 52px;
+        border: none;
+        border-radius: 10px;
+        background: #174e70;
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        margin-top: 12px;
+        transition: all 0.25s ease;
+    }
+
+        .login-btn:hover {
+            background: #10364f;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(16, 54, 79, 0.2);
+        }
+
+    .login-error {
+        background: #fff0f0;
+        color: #c0392b;
+        border: 1px solid #f3cccc;
+        border-radius: 9px;
+        padding: 11px 13px;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 22px;
+        border-top: 1px solid #e9eef3;
+        color: #718096;
+        font-size: 14px;
+    }
+
+        .register-link a {
+            color: #17618d;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+            .register-link a:hover {
+                color: #10364f;
+                text-decoration: underline;
+            }
+
+    .login-note {
+        color: #8a97a5;
+        font-size: 12px;
+        text-align: center;
+        margin-top: 17px;
+    }
+
+    @@media (max-width: 768px) {
+        .login-wrapper {
+            grid-template-columns: 1fr;
+            max-width: 480px;
+        }
+
+        .login-intro {
+            padding: 30px;
+        }
+
+            .login-intro h1 {
+                font-size: 28px;
+            }
+
+        .login-form-section {
+            padding: 35px 25px;
+        }
+    }
+</style>
+
+<div class="login-page">
+    <div class="login-wrapper">
+
+        <!-- Left information panel -->
+        <div class="login-intro">
+
+            <div class="login-brand-icon">
+                🚆
+            </div>
+
+            <h1>Welcome Back!</h1>
+
+            <p>
+                Sign in to your RailWay passenger account and
+                access your registration information through
+                one convenient platform.
+            </p>
+
+            <div class="login-benefit">
+                <span>✓</span>
+                Easy passenger access
+            </div>
+
+            <div class="login-benefit">
+                <span>✓</span>
+                Convenient account login
+            </div>
+
+            <div class="login-benefit">
+                <span>✓</span>
+                Simple railway management
+            </div>
+
+        </div>
+
+        <!-- Right login form -->
+        <div class="login-form-section">
+
+            <h2>Passenger Login</h2>
+
+            <p class="login-subtitle">
+                Enter your registered details to continue.
+            </p>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="login-error">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form asp-controller="Login"
+                  asp-action="Login"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="mb-4">
+                    <label asp-for="Email" class="form-label">
+                        Registered Email Address
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="Enter your registered email"
+                           autocomplete="email"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Dob" class="form-label">
+                        Date of Birth
+                    </label>
+
+                    <input asp-for="Dob"
+                           type="date"
+                           class="form-control"
+                           required />
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login to Your Account →
+                </button>
+
+            </form>
+
+            <div class="register-link">
+                New to RailWay?
+                <a asp-controller="Form" asp-action="Create">
+                    Register here
+                </a>
+            </div>
+
+            <p class="login-note">
+                Your registered email and date of birth are used for login.
+            </p>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+@model IEnumerable<trainmgmt.Models.TrainDatum>
+
+@{
+    ViewData["Title"] = "Train List";
+}
+
+<h2>Train Management System</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Add New Train
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Train Number</th>
+            <th>Train Name</th>
+            <th>Train Type</th>
+            <th>Seats</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TrainNum</td>
+                <td>@item.TrainName</td>
+                <td>@item.TrainType</td>
+                <td>@item.Seats</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.TrainNum">Edit</a> |
+
+                    <a asp-action="Details"
+                       asp-route-id="@item.TrainNum">Details</a> |
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.TrainNum">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

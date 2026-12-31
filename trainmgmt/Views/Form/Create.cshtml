@@ -1,0 +1,224 @@
+﻿@model trainmgmt.Models.Form
+
+@{
+    ViewData["Title"] = "Passenger Registration";
+}
+
+<div class="registration-page">
+
+    <div class="registration-heading">
+        <span class="section-kicker">RAILWAY PASSENGER SERVICES</span>
+        <h1>Passenger Registration</h1>
+        <p>Plan your journey with RailWay. Enter your details to get started.</p>
+    </div>
+
+    <div class="registration-container">
+
+        <div class="registration-banner">
+            <div>
+                <span class="registration-icon">🚆</span>
+                <h2>Welcome Aboard!</h2>
+                <p>Complete your passenger details to register with RailWay.</p>
+            </div>
+            <div class="banner-decoration">RAILWAY</div>
+        </div>
+
+        <form asp-controller="Form"
+              asp-action="Create"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger validation-summary"></div>
+
+            <div class="registration-form-body">
+
+                <div class="form-section-heading">
+                    <span class="form-section-number">01</span>
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Tell us a little about yourself.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label asp-for="Fullname" class="form-label">
+                            Full Name <span class="required-star">*</span>
+                        </label>
+                        <input asp-for="Fullname"
+                               class="form-control"
+                               placeholder="Enter your full name"
+                               required />
+                        <span asp-validation-for="Fullname"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label">
+                            Email Address <span class="required-star">*</span>
+                        </label>
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="name@example.com"
+                               required />
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Mob" class="form-label">
+                            Mobile Number <span class="required-star">*</span>
+                        </label>
+                        <input asp-for="Mob"
+                               type="tel"
+                               class="form-control"
+                               placeholder="Enter mobile number"
+                               required />
+                        <span asp-validation-for="Mob"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Dob" class="form-label">
+                            Date of Birth <span class="required-star">*</span>
+                        </label>
+                        <input asp-for="Dob"
+                               type="date"
+                               class="form-control"
+                               required />
+                        <span asp-validation-for="Dob"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Gender <span class="required-star">*</span>
+                        </label>
+
+                        <div class="gender-options">
+
+                            <label class="gender-option" for="genderMale">
+                                <input asp-for="Gender"
+                                       type="radio"
+                                       value="Male"
+                                       id="genderMale"
+                                       required />
+                                <span>Male</span>
+                            </label>
+
+                            <label class="gender-option" for="genderFemale">
+                                <input asp-for="Gender"
+                                       type="radio"
+                                       value="Female"
+                                       id="genderFemale" />
+                                <span>Female</span>
+                            </label>
+
+                            <label class="gender-option" for="genderOther">
+                                <input asp-for="Gender"
+                                       type="radio"
+                                       value="Other"
+                                       id="genderOther" />
+                                <span>Other</span>
+                            </label>
+
+                        </div>
+                        <span asp-validation-for="Gender"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <div class="form-section-heading">
+                    <span class="form-section-number">02</span>
+                    <div>
+                        <h3>Travel Preferences</h3>
+                        <p>Choose your preferred travel arrangements.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label asp-for="Travelclass" class="form-label">
+                            Travel Class <span class="required-star">*</span>
+                        </label>
+
+                        <select asp-for="Travelclass"
+                                class="form-select"
+                                required>
+                            <option value="">Select Travel Class</option>
+                            <option value="First AC">First AC</option>
+                            <option value="Second AC">Second AC</option>
+                            <option value="Third AC">Third AC</option>
+                            <option value="Sleeper">Sleeper</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Meal Preference</label>
+
+                        <label class="meal-option" for="mealRequired">
+                            <input asp-for="Meal"
+                                   type="checkbox"
+                                   class="form-check-input"
+                                   id="mealRequired" />
+                            <span>
+                                <strong>Meal Required</strong>
+                                <small>I would like a meal during my journey.</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Address" class="form-label">
+                            Residential Address
+                            <span class="required-star">*</span>
+                        </label>
+
+                        <textarea asp-for="Address"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Enter your complete residential address"
+                                  required></textarea>
+
+                        <span asp-validation-for="Address"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="registration-note">
+                    <span>🔒</span>
+                    <p>Your information will be stored securely for passenger registration.</p>
+                </div>
+
+                <div class="registration-actions">
+                    <button type="submit" class="register-submit-btn">
+                        Complete Registration <span>→</span>
+                    </button>
+                </div>
+
+                <div class="account-switch">
+                    Already registered with RailWay?
+                    <a asp-controller="Login" asp-action="Login">
+                        Login to your account →
+                    </a>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

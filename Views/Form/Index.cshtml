@@ -1,0 +1,56 @@
+@model IEnumerable<trainmgmt.Models.Form>
+
+@{
+    ViewData["Title"] = "Passenger Registrations";
+}
+
+<h1>Passenger Registrations</h1>
+
+<p>
+    <a asp-controller="Form" asp-action="Create" class="btn btn-primary">
+        Register Passenger
+    </a>
+</p>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No passenger registrations have been added yet.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>PNR</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Date of Birth</th>
+                <th>Gender</th>
+                <th>Travel Class</th>
+                <th>Meal</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Pnr</td>
+                <td>@item.Fullname</td>
+                <td>@item.Email</td>
+                <td>@item.Mob</td>
+                <td>@item.Dob.ToString("yyyy-MM-dd")</td>
+                <td>@item.Gender</td>
+                <td>@item.Travelclass</td>
+                <td>@(item.Meal ? "Yes" : "No")</td>
+                <td>@item.Address</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Pnr">Details</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

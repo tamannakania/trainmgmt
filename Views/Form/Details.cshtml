@@ -1,0 +1,38 @@
+@model trainmgmt.Models.Form
+
+@{
+    ViewData["Title"] = "Passenger Details";
+}
+
+<h1>Passenger Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">PNR</dt>
+    <dd class="col-sm-9">@Model.Pnr</dd>
+
+    <dt class="col-sm-3">Full Name</dt>
+    <dd class="col-sm-9">@Model.Fullname</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Mobile</dt>
+    <dd class="col-sm-9">@Model.Mob</dd>
+
+    <dt class="col-sm-3">Date of Birth</dt>
+    <dd class="col-sm-9">@Model.Dob.ToString("yyyy-MM-dd")</dd>
+
+    <dt class="col-sm-3">Gender</dt>
+    <dd class="col-sm-9">@Model.Gender</dd>
+
+    <dt class="col-sm-3">Travel Class</dt>
+    <dd class="col-sm-9">@Model.Travelclass</dd>
+
+    <dt class="col-sm-3">Meal</dt>
+    <dd class="col-sm-9">@(Model.Meal ? "Yes" : "No")</dd>
+
+    <dt class="col-sm-3">Address</dt>
+    <dd class="col-sm-9">@Model.Address</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Back to Registrations</a>

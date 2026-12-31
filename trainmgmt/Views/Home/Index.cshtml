@@ -1,0 +1,307 @@
+﻿@{
+    ViewData["Title"] = "Home";
+
+    int totalTrains = ViewBag.TotalTrains ?? 0;
+    int totalSeats = ViewBag.TotalSeats ?? 0;
+    int trainTypes = ViewBag.TrainTypes ?? 0;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show registration-success"
+         role="alert">
+        <strong>Registration completed!</strong>
+        @TempData["SuccessMessage"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
+}
+
+
+<!-- HERO SECTION -->
+
+<section class="dashboard-hero">
+
+    <div class="hero-left">
+
+        <span class="hero-tag">
+            RAILWAY MANAGEMENT SYSTEM
+        </span>
+
+        <h1>
+            Manage Every<br />
+            Journey With Ease.
+        </h1>
+
+        <p>
+            A centralised platform to manage train information,
+            monitor seating capacity and organise railway operations.
+        </p>
+
+        <a asp-controller="TrainDatums"
+           asp-action="Index"
+           class="hero-button">
+
+            Explore Train Directory
+            <span>→</span>
+
+        </a>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="train-illustration">
+            <div class="illustration-icon">🚄</div>
+
+            <div class="illustration-label">
+                <span>RAILWAY</span>
+                <strong>Management</strong>
+                <small>Smart • Simple • Efficient</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD STATISTICS -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-heading">
+
+        <div>
+            <span class="section-kicker">
+                SYSTEM OVERVIEW
+            </span>
+
+            <h2>Dashboard at a Glance</h2>
+
+            <p>
+                An overview of the train information currently stored
+                in your system.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue-icon">
+                    🚆
+                </div>
+
+                <div>
+                    <span class="stat-label">
+                        Total Trains
+                    </span>
+
+                    <h3>@totalTrains</h3>
+
+                    <small>Trains registered in the system</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange-icon">
+                    💺
+                </div>
+
+                <div>
+                    <span class="stat-label">
+                        Total Seat Capacity
+                    </span>
+
+                    <h3>@totalSeats.ToString("N0")</h3>
+
+                    <small>Combined seating capacity</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon green-icon">
+                    📋
+                </div>
+
+                <div>
+                    <span class="stat-label">
+                        Train Categories
+                    </span>
+
+                    <h3>@trainTypes</h3>
+
+                    <small>Different train types recorded</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MANAGEMENT FEATURES -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-heading">
+
+        <div>
+            <span class="section-kicker">
+                MANAGEMENT MODULES
+            </span>
+
+            <h2>Railway Operations</h2>
+
+            <p>
+                Important features available in the RailWay system.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    🚆
+                </div>
+
+                <h4>Train Directory</h4>
+
+                <p>
+                    Maintain train numbers, names, categories
+                    and seating information.
+                </p>
+
+                <span class="feature-status">
+                    TRAIN INFORMATION
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    💺
+                </div>
+
+                <h4>Seat Capacity</h4>
+
+                <p>
+                    Review the seating capacity recorded
+                    for the trains in the database.
+                </p>
+
+                <span class="feature-status">
+                    CAPACITY OVERVIEW
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    📊
+                </div>
+
+                <h4>Fleet Overview</h4>
+
+                <p>
+                    Get a quick overview of the number
+                    of trains and their categories.
+                </p>
+
+                <span class="feature-status">
+                    SYSTEM STATISTICS
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    👥
+                </div>
+
+                <h4>Passenger Services</h4>
+
+                <p>
+                    Collect passenger information,
+                    travel preferences and registration details.
+                </p>
+
+                <span class="feature-status">
+                    PASSENGER MANAGEMENT
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOTTOM INFORMATION SECTION -->
+
+<section class="railway-info-section">
+
+    <div class="railway-info-icon">
+        ✦
+    </div>
+
+    <div>
+        <h3>One Platform. Better Railway Management.</h3>
+
+        <p>
+            RailWay helps organise train information and
+            passenger registration through a simple,
+            structured management system.
+        </p>
+    </div>
+
+</section>

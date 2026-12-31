@@ -1,0 +1,48 @@
+﻿@model trainmgmt.Models.Form
+
+@{
+    ViewData["Title"] = "Delete Passenger";
+}
+
+<h2>Delete Passenger</h2>
+
+<h4 class="text-danger">
+    Are you sure you want to delete this passenger?
+</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>PNR</th>
+        <td>@Model.Pnr</td>
+    </tr>
+    <tr>
+        <th>Full Name</th>
+        <td>@Model.Fullname</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+    <tr>
+        <th>Mobile</th>
+        <td>@Model.Mob</td>
+    </tr>
+    <tr>
+        <th>Travel Class</th>
+        <td>@Model.Travelclass</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" asp-route-id="@Model.Pnr" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <button type="submit" class="btn btn-danger">
+        Confirm Delete
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

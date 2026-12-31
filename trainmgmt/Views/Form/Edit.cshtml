@@ -1,0 +1,93 @@
+﻿@model trainmgmt.Models.Form
+
+@{
+    ViewData["Title"] = "Edit Passenger";
+}
+
+<h2>Edit Passenger Details</h2>
+
+<form asp-action="Edit" asp-route-id="@Model.Pnr" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="Pnr" />
+
+    <div class="mb-3">
+        <label asp-for="Fullname" class="form-label"></label>
+        <input asp-for="Fullname" class="form-control" />
+        <span asp-validation-for="Fullname" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" type="email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Mob" class="form-label">Mobile</label>
+        <input asp-for="Mob" type="tel" class="form-control" />
+        <span asp-validation-for="Mob" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Dob" class="form-label"></label>
+        <input asp-for="Dob" type="date" class="form-control" />
+        <span asp-validation-for="Dob" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Gender</label><br />
+
+        <input asp-for="Gender" type="radio" value="Male" id="male" />
+        <label for="male">Male</label>
+
+        <input asp-for="Gender" type="radio" value="Female" id="female" />
+        <label for="female">Female</label>
+
+        <input asp-for="Gender" type="radio" value="Other" id="other" />
+        <label for="other">Other</label>
+
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Travelclass" class="form-label">
+            Travel Class
+        </label>
+
+        <select asp-for="Travelclass" class="form-select">
+            <option value="First AC">First AC</option>
+            <option value="Second AC">Second AC</option>
+            <option value="Third AC">Third AC</option>
+            <option value="Sleeper">Sleeper</option>
+            <option value="General">General</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <input asp-for="Meal" type="checkbox" class="form-check-input" />
+        <label asp-for="Meal" class="form-check-label">
+            Meal Required
+        </label>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label"></label>
+        <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Update
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
